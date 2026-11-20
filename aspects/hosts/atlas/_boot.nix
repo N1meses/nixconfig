@@ -8,7 +8,7 @@
   boot.initrd.network.enable = true;
   boot.initrd.network.flushBeforeStage2 = true;
   boot.initrd.systemd.network.networks."10-enp3s0" = {
-    matchConfig.MACAddress = "b0:82:e2:41:dd:8e";
+    matchConfig.MACAddress = "00:e0:26:0c:9a:4c";
     address = [ "192.168.68.50/22" ];
     routes = [ { Gateway = "192.168.68.1"; } ];
   };
