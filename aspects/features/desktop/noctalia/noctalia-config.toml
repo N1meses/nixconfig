@@ -1,4 +1,5 @@
 [accessibility]
+font_scale = 1.0
 high_contrast = false
 ui_scale = 1.0499999523162842
 
@@ -50,7 +51,7 @@ order = [ "default" ]
     margin_opposite_edge = 0
     padding = 4
     panel_overlap = 1
-    position = "left"
+    position = "top"
     radius = 16
     radius_bottom_left = 16
     radius_bottom_right = 16
@@ -133,8 +134,11 @@ connection_notifications = true
 
 [brightness]
 enable_ddcutil = false
+enable_scheduled_brightness = false
 ignore_mmids = []
 minimum_brightness = 0.0
+scheduled_day_brightness = 1.0
+scheduled_night_brightness = 0.5
 sync_all_monitors = false
 
 [calendar]
@@ -152,7 +156,6 @@ refresh_minutes = 15
     use_event_reminders = true
 
 [control_center]
-circular_avatar = true
 hidden_tabs = []
 show_avatar_border = true
 show_session_button = true
@@ -164,7 +167,7 @@ width = 700
     [control_center.calendar]
     hide_past_events = false
     past_events_threshold_minutes = 30
-    show_events_card = true
+    show_events_card = false
     show_events_location = false
     show_week_numbers = false
 
@@ -203,6 +206,7 @@ active_monitor_only = false
 active_opacity = 1.0
 active_scale = 1.0
 auto_hide = false
+auto_hide_reveal_delay_ms = 250
 background_opacity = 0.68999999761581421
 border = "outline_variant"
 border_width = 0.0
@@ -311,12 +315,15 @@ pre_action_fade_seconds = 2.0
 
 [keybinds]
 cancel = [ "Escape" ]
+category_next = [ "Ctrl+Tab" ]
+category_previous = [ "Ctrl+Shift+ISO_Left_Tab" ]
 copy = [ "Ctrl+c" ]
 delete = [ "Delete" ]
 down = [ "Down" ]
 left = [ "Left" ]
 right = [ "Right" ]
 save = [ "Ctrl+s" ]
+select_all = [ "Ctrl+a" ]
 tab_next = [ "Tab" ]
 tab_previous = [ "Shift+ISO_Left_Tab" ]
 up = [ "Up" ]
@@ -333,26 +340,27 @@ sunset = ""
 allow_empty_password = false
 blur_intensity = 0.79999995231628418
 blurred_desktop = false
+dnd = false
 edge_smoothness = 0.30000001192092896
 enabled = true
 fingerprint = true
 grace_period_seconds = 0
 lock_before_suspend = true
 monitors = []
+tint_color = "surface"
 tint_intensity = 0.5
 transition = [ "fade", "wipe", "disc", "stripes", "zoom", "honeycomb" ]
 transition_duration = 1500.0
 wallpaper = ""
 
 [lockscreen_widgets]
-enabled = true
+enabled = false
 schema_version = 1
 widget_order = [
-    "lockscreen-login-box@DP-4",
-    "lockscreen-login-box@DP-3",
-    "lockscreen-login-box@WL-1",
-    "lockscreen-login-box@DP-2",
     "lockscreen-login-box@winit",
+    "lockscreen-login-box@HDMI-A-2",
+    "lockscreen-login-box@WL-1",
+    "lockscreen-login-box@HDMI-A-1",
     "lockscreen-login-box@eDP-1"
 ]
 
@@ -361,47 +369,44 @@ widget_order = [
     major_interval = 4
     visible = true
 
-    [lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
     box_height = 196.0
-    box_width = 810.0
-    cx = 1920.0
-    cy = 1978.0
+    box_width = 720.0
+    cx = 1600.0
+    cy = 1542.0
     enabled = true
-    output = "DP-2"
-    placement_height = 2160.0
-    placement_width = 3840.0
+    output = "HDMI-A-1"
+    placement_height = 1542.0
+    placement_width = 2742.0
     rotation = 0.0
     type = "login_box"
 
-        [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
-        background_color = "surface_container"
-        background_opacity = 0.88
-        background_radius = 12.0
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
         center_password_text = false
-        input_opacity = 1.0
-        input_radius = 6.0
         layout = "regular"
         show_caps_lock = true
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
 
-    [lockscreen_widgets.widget."lockscreen-login-box@DP-3"]
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-2"]
     box_height = 196.0
-    box_width = 810.0
-    cx = 1920.0
-    cy = 1978.0
+    box_width = 720.0
+    cx = 1371.0
+    cy = 1457.0472412109375
     enabled = true
-    output = "DP-3"
-    placement_height = 2160.0
-    placement_width = 3840.0
+    output = "HDMI-A-2"
+    placement_height = 1542.0
+    placement_width = 2742.0
     rotation = 0.0
     type = "login_box"
 
-        [lockscreen_widgets.widget."lockscreen-login-box@DP-3".settings]
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-2".settings]
         background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
@@ -413,47 +418,21 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
-        show_session_buttons = true
-        show_unlock_hint = true
-        show_weather = true
-
-    [lockscreen_widgets.widget."lockscreen-login-box@DP-4"]
-    box_height = 196.0
-    box_width = 810.0
-    cx = 1920.0
-    cy = 1796.0
-    enabled = true
-    output = "DP-4"
-    placement_height = 2160.0
-    placement_width = 3840.0
-    rotation = 0.0
-    type = "login_box"
-
-        [lockscreen_widgets.widget."lockscreen-login-box@DP-4".settings]
-        background_color = "surface_container"
-        background_opacity = 0.88
-        background_radius = 12.0
-        center_password_text = false
-        input_opacity = 1.0
-        input_radius = 6.0
-        layout = "regular"
-        show_caps_lock = true
-        show_keyboard_layout = true
-        show_login_button = true
-        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
 
     [lockscreen_widgets.widget."lockscreen-login-box@WL-1"]
     box_height = 196.0
-    box_width = 810.0
-    cx = 800.52117919921875
-    cy = 880.52008056640625
+    box_width = 720.0
+    cx = 2724.862548828125
+    cy = 1542.0
     enabled = true
     output = "WL-1"
-    placement_height = 1066.0
-    placement_width = 1600.0
+    placement_height = 1542.0
+    placement_width = 2742.0
     rotation = 0.0
     type = "login_box"
 
@@ -469,15 +448,17 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
 
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
     box_height = 196.0
-    box_width = 810.0
-    cx = 800.0001220703125
-    cy = 870.9998779296875
+    box_width = 720.0
+    cx = 900.0
+    cy = 1077.0
     enabled = true
     output = "eDP-1"
     placement_height = 1066.0
@@ -492,19 +473,21 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
 
     [lockscreen_widgets.widget."lockscreen-login-box@winit"]
     box_height = 196.0
-    box_width = 810.0
-    cx = 1382.0
-    cy = 1703.0
+    box_width = 720.0
+    cx = 1238.7694091796875
+    cy = 2095.0
     enabled = true
     output = "winit"
-    placement_height = 1883.0
-    placement_width = 2763.0
+    placement_height = 2095.0
+    placement_width = 3820.0
     rotation = 0.0
     type = "login_box"
 
@@ -520,6 +503,8 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
@@ -552,6 +537,7 @@ position = "top_right"
 scale = 1.0
 show_actions = true
 show_app_name = true
+show_progress_bar = true
 width = 360
 
 [osd]
@@ -620,9 +606,10 @@ enabled = [
     name = "community"
 
 [shell]
-avatar_path = "/nix/store/98cmaw8lfc8v80wv54knfa05dg1akl4w-source/assets/icons/hunter.jpeg"
+avatar_path = "/nix/store/fmvsc758yfw801jxsa8jcci3a65pdwyg-source/assets/icons/hunter.jpeg"
 button_borders = true
 card_borders = true
+circular_avatar = true
 clipboard_auto_paste = "auto"
 clipboard_confirm_clear_history = true
 clipboard_enabled = true
@@ -741,6 +728,7 @@ umbriel_overview_type_to_launch_enabled = false
 
     [shell.screenshot]
     annotate = false
+    append_mode_suffix = true
     close_on_copy = true
     close_on_save = true
     confirm_region = false
@@ -889,6 +877,7 @@ pure_black_dark = false
 shell_mode = "follow"
 source = "wallpaper"
 sync_color_scheme = true
+terminal_colors = "palette"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
@@ -897,8 +886,32 @@ wallpaper_scheme = "m3-content"
     enable_builtin_templates = true
     enable_community_templates = true
 
+        [theme.templates.user.ghostty-wallpaper]
+        compare_to = ""
+        enabled = true
+        hook_async = true
+        index = 0
+        input_path = "/nix/store/55dm4n37aqdzj7c7dn5l1k5y8y8qffjn-ghostty"
+        output_path = [ "$XDG_CONFIG_HOME/ghostty/themes/noctalia-wallpaper" ]
+        output_path_dynamic = ""
+        post_action = ""
+        post_hook = "bash /nix/store/b74p2ipx4xxbdgd1f8mvbas3wbhy7sb8-noctalia-5.6.0/share/noctalia/assets/templates/ghostty/reload.sh"
+        pre_hook = ""
+
+        [theme.templates.user.kitty-wallpaper]
+        compare_to = ""
+        enabled = true
+        hook_async = true
+        index = 0
+        input_path = "/nix/store/a9a54gc3kix07s2ifw0dbgn6ldsz0jh7-kitty.conf"
+        output_path = [ "$XDG_CONFIG_HOME/kitty/themes/noctalia-wallpaper.conf" ]
+        output_path_dynamic = ""
+        post_action = ""
+        post_hook = "pkill -USR1 kitty"
+        pre_hook = ""
+
 [wallpaper]
-directory = "/home/nimeses/Pictures/Wallpapers"
+directory = "/home/prometheus/Pictures/Wallpapers"
 directory_dark = ""
 directory_light = ""
 edge_smoothness = 0.30000001192092896
@@ -906,6 +919,7 @@ enabled = true
 fill_color = ""
 fill_mode = "crop"
 per_monitor_directories = false
+sync_transitions = true
 transition = [ "fade", "wipe", "disc", "stripes", "zoom", "honeycomb" ]
 transition_duration = 500.0
 transition_on_startup = false
@@ -944,7 +958,7 @@ type = "battery"
 type = "clock"
 
 [widget.control-center]
-custom_image = "/nix/store/98cmaw8lfc8v80wv54knfa05dg1akl4w-source/assets/icons/nixos.png"
+custom_image = "/nix/store/fmvsc758yfw801jxsa8jcci3a65pdwyg-source/assets/icons/nixos.png"
 scale = 1.5
 type = "control-center"
 
