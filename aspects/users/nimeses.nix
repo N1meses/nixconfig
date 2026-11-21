@@ -22,6 +22,7 @@
       desktop.apps.term.kitty
       desktop.apps.browser.glide
       dev.tools.direnv
+      dev.tools.ai.opencode
       shell.zsh
     ];
     home = { pkgs, ... }: {

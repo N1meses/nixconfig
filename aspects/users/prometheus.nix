@@ -26,6 +26,7 @@
       dev.languages.markdown
       dev.tools.build
       dev.tools.direnv
+      dev.tools.ai.opencode
     ];
     home = { pkgs, ... }: {
       packages = with pkgs; [

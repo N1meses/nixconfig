@@ -25,10 +25,17 @@ in
       profile.gaming
       profile.performance
       profile.virtualisation
+      server.ai.llamaSwap
+      server.base.sshd
       users.prometheus
     ];
 
     nixos = { pkgs, ... }: {
+      features.server.allowedUsers = [ "prometheus" ];
+      services.openssh.startWhenNeeded = true;
+
+      systemd.sleep.settings.Sleep.SuspendState = "mem";
+
       networking = {
         interfaces.eno1.wakeOnLan.enable = true;
         firewall.enable = true;
