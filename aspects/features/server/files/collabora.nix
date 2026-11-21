@@ -50,6 +50,10 @@
           };
         };
 
+	environment.defaultPackages = [
+	  pkgs.corefonts
+	];
+
         systemd.services.coolwsd.environment.DICPATH = "${dictionaries}";
 
         systemd.services.coolwsd-systemplate-setup = {
