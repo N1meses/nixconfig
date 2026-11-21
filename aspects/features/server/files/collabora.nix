@@ -50,7 +50,7 @@
           };
         };
 
-	environment.defaultPackages = [
+	fonts.packages = [
 	  pkgs.corefonts
 	];
 
