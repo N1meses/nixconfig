@@ -37,10 +37,14 @@ in
       "video"
     ];
 
-    finix = { pkgs, ... }: {
+    finix = { pkgs, lib, ... }: {
       users.users.root.passwordFile = "/var/lib/nimeses/root.passwd";
 
       environment.systemPackages = [ pkgs.bash ];
+
+      finit.tmpfiles.rules = lib.mkAfter [
+	"d /tmp 1777 root root -"
+      ];
     };
 
     home = { ... }: {
