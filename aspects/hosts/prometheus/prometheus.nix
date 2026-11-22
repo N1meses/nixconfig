@@ -42,6 +42,13 @@ in
               exec ssh prometheus "$@"
             '';
           })
+          (pkgs.writeShellApplication {
+            name = "prometheus-down";
+            text = ''
+              ssh prometheus systemctl suspend
+              ssh -O exit prometheus 2>/dev/null || true
+            '';
+          })
         ];
       };
     classes = [ "nixos" ];
@@ -107,6 +114,13 @@ in
         services.openssh.startWhenNeeded = true;
 
         systemd.sleep.settings.Sleep.SuspendState = "mem";
+
+        security.polkit.extraConfig = ''
+          polkit.addRule(function (action, subject) {
+            if (action.id == "org.freedesktop.login1.suspend" && subject.user == "prometheus")
+              return polkit.Result.YES;
+          });
+        '';
 
         networking = {
           interfaces.eno1.wakeOnLan.enable = true;
