@@ -27,6 +27,7 @@
       dev.tools.build
       dev.tools.direnv
       dev.tools.ai.opencode
+      dev.tools.ai.pi
     ];
     home = { pkgs, ... }: {
       packages = with pkgs; [

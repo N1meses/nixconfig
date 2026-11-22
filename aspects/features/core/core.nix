@@ -36,6 +36,7 @@ let
     trusted-public-keys = substitutersKeys;
     connect-timeout = 5;
     fallback = true;
+    narinfo-cache-positive-ttl = 3600;
   };
 in
 {

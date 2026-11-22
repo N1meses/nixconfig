@@ -30,43 +30,81 @@ in
       users.prometheus
     ];
 
-    nixos = { pkgs, ... }: {
-      features.server.allowedUsers = [ "prometheus" ];
-      services.openssh.startWhenNeeded = true;
+    nixos =
+      { config, pkgs, ... }:
+      let
+        nvidia-smi = "${config.hardware.nvidia.package.bin}/bin/nvidia-smi";
+        powerLimit = w: "${nvidia-smi} -pl ${toString w}";
+        quiet = 250;
+        full = 360;
+      in
+      {
+        systemd.services.nvidia-power-limit = {
+          description = "Quiet GPU power limit (gamemode raises it while a game runs)";
+          wantedBy = [ "multi-user.target" ];
+          serviceConfig = {
+            Type = "oneshot";
+            ExecStart = powerLimit quiet;
+          };
+        };
+        powerManagement.resumeCommands = powerLimit quiet;
 
-      systemd.sleep.settings.Sleep.SuspendState = "mem";
-
-      networking = {
-        interfaces.eno1.wakeOnLan.enable = true;
-        firewall.enable = true;
-        networkmanager.dispatcherScripts = [
+        programs.gamemode.settings.custom = {
+          start = [ "/run/wrappers/bin/sudo -n ${powerLimit full}" ];
+          end = [ "/run/wrappers/bin/sudo -n ${powerLimit quiet}" ];
+        };
+        security.sudo.extraRules = [
           {
-            source = pkgs.writeText "wol-enable" ''
-              #!/bin/sh
-              if [ "$1" = "eno1" ]; then
-                ${pkgs.ethtool}/bin/ethtool -s eno1 wol g
-              fi
-            '';
-            type = "basic";
+            users = [ "prometheus" ];
+            commands =
+              map
+                (w: {
+                  command = powerLimit w;
+                  options = [ "NOPASSWD" ];
+                })
+                [
+                  quiet
+                  full
+                ];
           }
         ];
+
+        features.server.allowedUsers = [ "prometheus" ];
+        services.openssh.startWhenNeeded = true;
+
+        systemd.sleep.settings.Sleep.SuspendState = "mem";
+
+        networking = {
+          interfaces.eno1.wakeOnLan.enable = true;
+          firewall.enable = true;
+          networkmanager.dispatcherScripts = [
+            {
+              source = pkgs.writeText "wol-enable" ''
+                #!/bin/sh
+                if [ "$1" = "eno1" ]; then
+                  ${pkgs.ethtool}/bin/ethtool -s eno1 wol g
+                fi
+              '';
+              type = "basic";
+            }
+          ];
+        };
+
+        hardware.enableRedistributableFirmware = true;
+
+        boot.kernelPackages = pkgs.linuxPackages_latest;
+
+        environment = {
+          variables.QT_QPA_PLATFORMTHEME = "qt6ct";
+          systemPackages = with pkgs; [
+            wol
+            ethtool
+            ntfs3g
+            git
+            wget
+          ];
+        };
       };
-
-      hardware.enableRedistributableFirmware = true;
-
-      boot.kernelPackages = pkgs.linuxPackages_latest;
-
-      environment = {
-        variables.QT_QPA_PLATFORMTHEME = "qt6ct";
-        systemPackages = with pkgs; [
-          wol
-          ethtool
-          ntfs3g
-          git
-          wget
-        ];
-      };
-    };
 
     home = { pkgs, ... }: {
       noctalia.settings.bar.default.position = "top";
@@ -88,7 +126,7 @@ in
             };
           };
 
-	  cursor.size = 26;
+          cursor.size = 26;
 
           niri.extraBinds = {
             "XF86AudioRaiseVolume" = {

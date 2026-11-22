@@ -31,8 +31,10 @@ _: {
               gpu_device = 0;
             };
             custom = {
-              start = "${pkgs.libnotify}/bin/notify-send 'GameMode Active' 'Performance optimizations enabled'";
-              end = "${pkgs.libnotify}/bin/notify-send 'GameMode Stopped' 'Back to normal power profile'";
+              start = [
+                "${pkgs.libnotify}/bin/notify-send 'GameMode Active' 'Performance optimizations enabled'"
+              ];
+              end = [ "${pkgs.libnotify}/bin/notify-send 'GameMode Stopped' 'Back to normal power profile'" ];
             };
           };
         };

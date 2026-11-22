@@ -46,7 +46,7 @@ order = [ "default" ]
     font_weight = 500
     hover_highlight = true
     layer = "top"
-    margin_edge = 10
+    margin_edge = 8
     margin_ends = 8
     margin_opposite_edge = 0
     padding = 4
@@ -354,13 +354,14 @@ transition_duration = 1500.0
 wallpaper = ""
 
 [lockscreen_widgets]
-enabled = false
+enabled = true
 schema_version = 1
 widget_order = [
-    "lockscreen-login-box@winit",
-    "lockscreen-login-box@HDMI-A-2",
+    "lockscreen-login-box@DP-4",
+    "lockscreen-login-box@DP-3",
     "lockscreen-login-box@WL-1",
-    "lockscreen-login-box@HDMI-A-1",
+    "lockscreen-login-box@DP-2",
+    "lockscreen-login-box@winit",
     "lockscreen-login-box@eDP-1"
 ]
 
@@ -369,20 +370,25 @@ widget_order = [
     major_interval = 4
     visible = true
 
-    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
     box_height = 196.0
-    box_width = 720.0
-    cx = 1600.0
-    cy = 1542.0
+    box_width = 810.0
+    cx = 1920.0
+    cy = 1978.0
     enabled = true
-    output = "HDMI-A-1"
-    placement_height = 1542.0
-    placement_width = 2742.0
+    output = "DP-2"
+    placement_height = 2160.0
+    placement_width = 3840.0
     rotation = 0.0
     type = "login_box"
 
-        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
         center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
         layout = "regular"
         show_caps_lock = true
         show_keyboard_layout = true
@@ -394,19 +400,49 @@ widget_order = [
         show_unlock_hint = true
         show_weather = true
 
-    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-2"]
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-3"]
     box_height = 196.0
-    box_width = 720.0
-    cx = 1371.0
-    cy = 1457.0472412109375
+    box_width = 810.0
+    cx = 1920.0
+    cy = 1978.0
     enabled = true
-    output = "HDMI-A-2"
-    placement_height = 1542.0
-    placement_width = 2742.0
+    output = "DP-3"
+    placement_height = 2160.0
+    placement_width = 3840.0
     rotation = 0.0
     type = "login_box"
 
-        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-2".settings]
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-3".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-4"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1920.0
+    cy = 1796.0
+    enabled = true
+    output = "DP-4"
+    placement_height = 2160.0
+    placement_width = 3840.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-4".settings]
         background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
@@ -426,13 +462,13 @@ widget_order = [
 
     [lockscreen_widgets.widget."lockscreen-login-box@WL-1"]
     box_height = 196.0
-    box_width = 720.0
-    cx = 2724.862548828125
-    cy = 1542.0
+    box_width = 810.0
+    cx = 768.0
+    cy = 864.0
     enabled = true
     output = "WL-1"
-    placement_height = 1542.0
-    placement_width = 2742.0
+    placement_height = 1046.0
+    placement_width = 1535.0
     rotation = 0.0
     type = "login_box"
 
@@ -456,9 +492,9 @@ widget_order = [
 
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
     box_height = 196.0
-    box_width = 720.0
-    cx = 900.0
-    cy = 1077.0
+    box_width = 810.0
+    cx = 800.0001220703125
+    cy = 870.9998779296875
     enabled = true
     output = "eDP-1"
     placement_height = 1066.0
@@ -481,13 +517,13 @@ widget_order = [
 
     [lockscreen_widgets.widget."lockscreen-login-box@winit"]
     box_height = 196.0
-    box_width = 720.0
-    cx = 1238.7694091796875
-    cy = 2095.0
+    box_width = 810.0
+    cx = 1382.0
+    cy = 1703.0
     enabled = true
     output = "winit"
-    placement_height = 2095.0
-    placement_width = 3820.0
+    placement_height = 1883.0
+    placement_width = 2763.0
     rotation = 0.0
     type = "login_box"
 
@@ -598,15 +634,17 @@ enabled = [
     [[plugins.source]]
     enabled = true
     kind = "git"
+    location = ""
     name = "official"
 
     [[plugins.source]]
     enabled = true
     kind = "git"
+    location = ""
     name = "community"
 
 [shell]
-avatar_path = "/nix/store/fmvsc758yfw801jxsa8jcci3a65pdwyg-source/assets/icons/hunter.jpeg"
+avatar_path = "/nix/store/8kfhaibwf2ksr6cpbgsib2dckxdrc2fp-source/assets/icons/hunter.jpeg"
 button_borders = true
 card_borders = true
 circular_avatar = true
@@ -878,7 +916,7 @@ shell_mode = "follow"
 source = "wallpaper"
 sync_color_scheme = true
 terminal_colors = "palette"
-wallpaper_scheme = "m3-content"
+wallpaper_scheme = "m3-rainbow"
 
     [theme.templates]
     builtin_ids = [ "btop", "foot", "gtk3", "gtk4", "qt" ]
@@ -911,7 +949,7 @@ wallpaper_scheme = "m3-content"
         pre_hook = ""
 
 [wallpaper]
-directory = "/home/prometheus/Pictures/Wallpapers"
+directory = "/home/nimeses/Pictures/Wallpapers"
 directory_dark = ""
 directory_light = ""
 edge_smoothness = 0.30000001192092896
@@ -958,7 +996,7 @@ type = "battery"
 type = "clock"
 
 [widget.control-center]
-custom_image = "/nix/store/fmvsc758yfw801jxsa8jcci3a65pdwyg-source/assets/icons/nixos.png"
+custom_image = "/nix/store/8kfhaibwf2ksr6cpbgsib2dckxdrc2fp-source/assets/icons/nixos.png"
 scale = 1.5
 type = "control-center"
 

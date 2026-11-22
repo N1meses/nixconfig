@@ -33,10 +33,26 @@ in
           Never re-run the same expensive command just to look at its output again; redirect it to a
           file once and read the file.
         '';
-      in
-      {
-        package = pkgs.opencode;
-        env.OPENCODE_CONFIG = (pkgs.formats.json { }).generate "opencode.json" {
+
+        state = "$home/.local/share/opencode-sandbox";
+        sandboxed = import ./_sandbox.nix { inherit pkgs lib; } {
+          name = "opencode";
+          exe = lib.getExe pkgs.opencode;
+          args = [ "--standalone" ];
+          rw = [ ".local/share/opencode-sandbox" ];
+          env = {
+            OPENCODE_CONFIG = "${config}";
+            XDG_CONFIG_HOME = "${state}/config";
+            XDG_DATA_HOME = "${state}/data";
+            XDG_STATE_HOME = "${state}/state";
+            XDG_CACHE_HOME = "${state}/cache";
+          };
+        };
+        unsafe = pkgs.writeShellScriptBin "opencode-unsafe" ''
+          OPENCODE_CONFIG=${config} exec ${lib.getExe pkgs.opencode} "$@"
+        '';
+
+        config = (pkgs.formats.json { }).generate "opencode.json" {
           model = "llama-swap/ornith-35b";
 
           providers.llama-swap = {
@@ -52,14 +68,17 @@ in
               };
               limit = {
                 context = m.ctx;
-                output = 8192;
+                output = lib.min 32768 (m.ctx / 4);
               };
             }) models;
           };
 
           permissions = [ (deny "websearch") ];
 
-          instructions = [ "${costRule}" ];
+          instructions = [
+            "${costRule}"
+            "PLAN.md"
+          ];
 
           mcp.servers = {
             searxng = local pkgs.mcp-searxng { SEARXNG_URL = endpoints.searxng; };
@@ -107,6 +126,14 @@ in
             ];
           };
         };
+      in
+      pkgs.symlinkJoin {
+        name = "opencode";
+        paths = [
+          sandboxed
+          unsafe
+        ];
+        meta.mainProgram = "opencode";
       };
   };
 }

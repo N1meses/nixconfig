@@ -14,4 +14,14 @@
     sha256 = "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b";
     ctx = 262144;
   };
+
+  qwen-27b = {
+    repo = "unsloth/Qwen3.8-27B-GGUF";
+    rev = "4af51b3542f775b0a8e4b310bfb3f17e01c306c9";
+    file = "Qwen3.8-27B-UD-Q3_K_XL.gguf";
+    sha256 = "7b20f0679da6f5c6ec7971e241630f44fe1e123e5c99bfea90c433268b355723";
+    ctx = 81920;
+    cacheType = "q4_0";
+    extraArgs = [ "--fit-target 256" ];
+  };
 }

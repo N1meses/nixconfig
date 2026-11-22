@@ -23,6 +23,7 @@
       desktop.apps.browser.glide
       dev.tools.direnv
       dev.tools.ai.opencode
+      dev.tools.ai.pi
       shell.zsh
     ];
     home = { pkgs, ... }: {

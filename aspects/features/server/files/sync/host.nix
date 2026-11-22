@@ -5,7 +5,10 @@ in
 {
   aspects.server.files.sync.host = {
     description = "Unison sync hub: a forced-command `sync` user owning the shared working set.";
-    includes = with config.aspectLib.aspectNames; [ server.base.sshd ];
+    includes = with config.aspectLib.aspectNames; [
+      server.base.sshd
+      server.backup.restic
+    ];
     nixos =
       { lib, pkgs, ... }:
       let
@@ -49,6 +52,8 @@ in
         '';
 
         systemd.tmpfiles.rules = [ "d ${hubPath} 0700 ${user} ${user} -" ];
+
+        services.restic.backups.system.paths = [ hubPath ];
       };
   };
 }

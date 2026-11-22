@@ -5,7 +5,7 @@
 
 # Module Library
 
-133 aspects.
+134 aspects.
 
 An aspect declares any subset of the layer slots `nixos`, `finix`, `home`, plus an
 optional `includes` list. A host names it once; the builder routes it to whichever
@@ -79,6 +79,7 @@ to pull in the names it includes.
 | `dev.languages.yaml` | home | YAML toolchain and language-server wiring. | - |
 | `dev.languages.zig` | home | Zig toolchain and zls wiring. | - |
 | `dev.tools.ai.opencode` | *aggregator* | opencode agent on llama-swap (prometheus), with SearXNG/fetch/markitdown/nixos/context7 MCP and a read-only research agent. | - |
+| `dev.tools.ai.pi` | home | pi coding agent (~1.6k-token prompt vs opencode's ~15k) on llama-swap, confined by bubblewrap to the current project. | - |
 | `dev.tools.build` | home | Build tooling (compilers, make, and friends). | - |
 | `dev.tools.cli` | home | General CLI utilities. | - |
 | `dev.tools.database` | home | Database client tooling. | - |

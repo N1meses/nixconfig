@@ -21,14 +21,18 @@ _: {
           };
 
         mkModel = _: m: {
-          cmd = lib.concatStringsSep " " [
-            llama-server
-            "--port \${PORT}"
-            "-m ${fetchModel m}"
-            "-c ${toString m.ctx}"
-            "-fa on -ctk q8_0 -ctv q8_0"
-            "--no-webui"
-          ];
+          cmd = lib.concatStringsSep " " (
+            [
+              llama-server
+              "--port \${PORT}"
+              "-m ${fetchModel m}"
+              "-c ${toString m.ctx}"
+              "-fa on -ctk ${m.cacheType or "q8_0"} -ctv ${m.cacheType or "q8_0"}"
+              "--cache-ram 16384"
+              "--no-webui"
+            ]
+            ++ (m.extraArgs or [ ])
+          );
           ttl = 600;
         };
       in
