@@ -6,10 +6,44 @@ in
 {
   hosts.prometheus = {
     description = "NixOS desktop workstation and gaming";
-    fleet.home.ssh.matchBlocks.prometheus = {
-      hostname = "100.93.27.90";
-      user = "prometheus";
-    };
+    fleet.home =
+      { pkgs, ... }:
+      let
+        ip = "100.93.27.90";
+      in
+      {
+        ssh.matchBlocks.prometheus = {
+          hostname = ip;
+          user = "prometheus";
+        };
+        ssh.matchBlocks.wake-prometheus = {
+          hostname = "100.75.163.80";
+          user = "athena";
+          RemoteCommand = "wol bc:fc:e7:08:6c:29";
+          RequestTTY = "no";
+        };
+        packages = [
+          (pkgs.writeShellApplication {
+            name = "prometheus-up";
+            runtimeInputs = [ pkgs.netcat-openbsd ];
+            text = ''
+              up() { nc -z -w 2 ${ip} 22; }
+              if ! up; then
+                ssh wake-prometheus
+                printf 'waking prometheus'
+                for _ in $(seq 60); do
+                  up && break
+                  printf .
+                  sleep 3
+                done
+                echo
+                up || { echo "prometheus did not come up within 3 min" >&2; exit 1; }
+              fi
+              exec ssh prometheus "$@"
+            '';
+          })
+        ];
+      };
     classes = [ "nixos" ];
     machineModules = [
       ./_hardware.nix
