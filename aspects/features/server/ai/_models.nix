@@ -15,13 +15,26 @@
     ctx = 262144;
   };
 
-  qwen-27b = {
-    repo = "unsloth/Qwen3.8-27B-GGUF";
-    rev = "4af51b3542f775b0a8e4b310bfb3f17e01c306c9";
-    file = "Qwen3.8-27B-UD-Q3_K_XL.gguf";
-    sha256 = "7b20f0679da6f5c6ec7971e241630f44fe1e123e5c99bfea90c433268b355723";
+  bonsai-27b = {
+    repo = "prism-ml/Ternary-Bonsai-2-27B-gguf";
+    rev = "839bd57023c1558945afea70a74fa83c054f35f9";
+    file = "Ternary-Bonsai-2-27B-Q2_0.gguf";
+    sha256 = "4f99aed01b8a877e153f9aa6569a4440fe17c59701cc0953e36d7f460549e70e";
+    ctx = 262144;
+    cacheType = "q4_0";
+  };
+
+  qwen-pi-27b = {
+    repo = "netprojects/Qwen3.8-27B-pi-adapted-GGUF";
+    rev = "5ee3670ab733347c4e562b87ee98fecb576e285a";
+    file = "Qwen3.8-27B-pi-IQ3_XXS.gguf";
+    sha256 = "e48e3f682e15bf8a6ff0db72bab313cbb12f99a81b1bbca7312b77338ea15725";
     ctx = 81920;
     cacheType = "q4_0";
-    extraArgs = [ "--fit-target 256" ];
+    extraArgs = [
+      "--reasoning off"
+      "--spec-type draft-mtp"
+      "--fit off -ngl all"
+    ];
   };
 }

@@ -6,14 +6,19 @@
   rw ? [ ],
   ro ? [ ],
   env ? { },
+  packages ? [ ],
 }:
 pkgs.writeShellApplication {
   inherit name;
-  runtimeInputs = with pkgs; [
-    bubblewrap
-    git
-    coreutils
-  ];
+  # runtimeInputs prepend to PATH, and bwrap passes PATH on, so packages reach the agent.
+  runtimeInputs =
+    with pkgs;
+    [
+      bubblewrap
+      git
+      coreutils
+    ]
+    ++ packages;
   text = ''
     case "''${1:-}" in
       --version | -v | --help | -h) exec ${exe} "$@" ;;

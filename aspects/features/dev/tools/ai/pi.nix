@@ -14,6 +14,8 @@ in
         exe = "${pkgs.pi-coding-agent}/bin/pi";
         rw = [ ".pi" ];
         ro = [ ".pi/agent/extensions" ];
+        packages = import ./_extrapackages.nix pkgs;
+        env.PI_CLIPBOARD_OSC52 = "1";
       };
 
     home =
@@ -45,7 +47,7 @@ in
           type = "copy";
           text = builtins.toJSON {
             defaultProvider = "llama-swap";
-            defaultModel = "ornith-35b";
+            defaultModel = "qwen-pi-27b";
             compaction.modelOverrides = perModel;
           };
         };

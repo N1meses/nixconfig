@@ -40,6 +40,7 @@ in
           exe = lib.getExe pkgs.opencode;
           args = [ "--standalone" ];
           rw = [ ".local/share/opencode-sandbox" ];
+          packages = import ./_extrapackages.nix pkgs;
           env = {
             OPENCODE_CONFIG = "${config}";
             XDG_CONFIG_HOME = "${state}/config";
