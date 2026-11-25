@@ -127,7 +127,7 @@ to pull in the names it includes.
 | `server.files.openCloud` | nixos | openCloud aspect with collabora integration | `server.base.nginx` `server.backup.restic` `server.mail.relay` `core.sops` |
 | `server.files.sync.client` | home | Continuous two-way Unison sync of the working set with the atlas hub. | `desktop.compositors.compositors` `shell.ssh` |
 | `server.files.sync.host` | nixos | Unison sync hub: a forced-command `sync` user owning the shared working set. | `server.base.sshd` `server.backup.restic` |
-| `server.git.binaryCache` | nixos | nix-serve binary cache, published on the tailnet. | `core.sops` |
+| `server.git.binaryCache` | nixos | harmonia binary cache with harmonia-gc, published on the tailnet. | `core.sops` |
 | `server.git.forgejo` | nixos | Forgejo git forge with LFS and Actions. | `server.base.nginx` `server.backup.restic` `server.mail.relay` |
 | `server.git.forgejoRunner` | nixos | Forgejo Actions runner registered against atlas. | `core.sops` |
 | `server.git.knot` | nixos | Tangled knot (atproto git hosting). | `server.base.nginx` `server.backup.restic` `core.sops` |

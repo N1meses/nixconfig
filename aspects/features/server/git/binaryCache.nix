@@ -1,17 +1,28 @@
 { config, ... }: {
   aspects.server.git.binaryCache = {
-    description = "nix-serve binary cache, published on the tailnet.";
+    description = "harmonia binary cache with harmonia-gc, published on the tailnet.";
     includes = with config.aspectLib.aspectNames; [ core.sops ];
     nixos =
-      { config, pkgs, ... }:
+      { config, ... }:
       {
-        services.nix-serve = {
-          enable = true;
-          package = pkgs.nix-serve-ng;
-          secretKeyFile = config.sops.secrets."atlas-cache-key".path;
-          bindAddress = "0.0.0.0";
-          port = 5000;
+        services.harmonia = {
+          cache = {
+            enable = true;
+            signKeyPaths = [ config.sops.secrets."atlas-cache-key".path ];
+            settings = {
+              priority = 30;
+            };
+          };
+
+          gc = {
+            enable = true;
+            automatic = true;
+            deleteOlderThan = "7d";
+            keepRecent = "30d";
+          };
         };
+
+        nix.gc.automatic = false;
 
         sops.secrets."atlas-cache-key" = { };
 

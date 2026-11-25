@@ -61,7 +61,7 @@ in
           settings = nixSettings;
 
           gc = {
-            automatic = true;
+            automatic = lib.mkDefault true;
             dates = "daily";
             options = "--delete-older-than 7d";
           };

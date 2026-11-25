@@ -16,12 +16,17 @@
   };
 
   bonsai-27b = {
-    repo = "prism-ml/Ternary-Bonsai-2-27B-gguf";
-    rev = "839bd57023c1558945afea70a74fa83c054f35f9";
-    file = "Ternary-Bonsai-2-27B-Q2_0.gguf";
-    sha256 = "4f99aed01b8a877e153f9aa6569a4440fe17c59701cc0953e36d7f460549e70e";
+    repo = "prism-ml/Ternary-Bonsai-2.5-27B-GGUF";
+    rev = "28a7093cc25bc151cc2b284c5570f12ce343fdcf";
+    file = "Ternary-Bonsai-2.5-27B-Q2_0-mtp.gguf";
+    sha256 = "b0f83de8481c3200c529aef5fb495dbfedf2a4a3f017f7a3ea0a69c67be1d306";
     ctx = 262144;
     cacheType = "q4_0";
+    extraArgs = [
+      "--spec-type draft-mtp --spec-draft-n-min 0 --spec-draft-n-max 3 --spec-draft-p-min 0"
+      "--fit off -ngl all"
+      "-np 1"
+    ];
   };
 
   qwen-pi-27b = {
