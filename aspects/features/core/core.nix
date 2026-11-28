@@ -109,6 +109,7 @@ in
           modules.chronyd
           modules.cron
           modules."nix-daemon"
+	  inputs.community-modules.nixosModules.nix-ld
         ];
 
         programs.limine.enable = true;
@@ -163,6 +164,20 @@ in
                 path = inputs.nixpkgs.outPath;
               };
             }
+          ];
+        };
+
+        programs.nix-ld = {
+          enable = true;
+          libraries = with pkgs; [
+            curl
+            stdenv.cc.cc
+            zlib
+            fuse3
+            icu
+            nss
+            openssl
+            expat
           ];
         };
 
