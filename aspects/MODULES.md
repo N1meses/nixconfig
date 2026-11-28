@@ -5,7 +5,7 @@
 
 # Module Library
 
-134 aspects.
+135 aspects.
 
 An aspect declares any subset of the layer slots `nixos`, `finix`, `home`, plus an
 optional `includes` list. A host names it once; the builder routes it to whichever
@@ -140,9 +140,10 @@ to pull in the names it includes.
 | `server.media.bookorbit` | nixos | BookOrbit library and reader (ebooks, comics, audiobooks) with Kobo/KOReader sync. | `server.base.nginx` `server.backup.restic` `core.sops` |
 | `server.media.jellyfin` | nixos | Jellyfin media server, proxied and backed up. | `server.base.nginx` `server.backup.restic` |
 | `server.media.nixarr` | nixos | The *arr media automation stack. | `server.backup.restic` `core.sops` |
+| `server.network.blocky` | nixos | blocky DNS: blocklists, split-horizon for lanAccess vhosts, device names, Prometheus metrics. | - |
 | `server.network.cloudflared` | nixos | Cloudflare tunnel exposing declared nginx vhosts publicly. | `server.base.nginx` `core.sops` |
+| `server.network.router` | nixos | Home router: networkd WAN/LAN, nftables firewall with forward filtering, NAT, kea DHCP. | - |
 | `server.network.tailscale` | nixos+finix | Tailscale mesh VPN, trusted in the firewall. | - |
-| `server.network.technitium` | nixos | Technitium DNS server. | - |
 | `shell.nushell` | nixos+finix+home | Nushell as the interactive shell behind a bash login (or alongside zsh), with inshellah completions. | - |
 | `shell.shellTools` | home | fzf and zoxide, integrated into zsh. | - |
 | `shell.ssh` | home | ssh client config and per-host match blocks. | - |
