@@ -1,4 +1,3 @@
-
 {
   config,
   inputs,
@@ -65,14 +64,14 @@ in
 
         features.compositors.niri.extraBinds = {
           "Mod+Shift+q" = {
-	    spawn = mkNoctaliaNiri "session lock"; 
-	  };
+            spawn = mkNoctaliaNiri "session lock";
+          };
           "Mod+n" = {
-	    spawn = mkNoctaliaNiri "panel-toggle launcher";
-	  };
+            spawn = mkNoctaliaNiri "panel-toggle launcher";
+          };
           "Mod+b" = {
-	    spawn = mkNoctaliaNiri "bar-toggle";
-	  };
+            spawn = mkNoctaliaNiri "bar-toggle";
+          };
         };
       };
   };

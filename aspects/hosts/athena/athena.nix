@@ -83,6 +83,14 @@
           };
         };
 
+        services.tailscale = {
+          useRoutingFeatures = "server";
+          extraSetFlags = [ "--advertise-routes=192.168.68.0/22" ];
+        };
+        networking.firewall.extraForwardRules = ''
+          iifname "tailscale0" oifname "enp2s0" accept
+        '';
+
         boot.kernelPackages = pkgs.linuxPackages_6_18;
 
         environment.systemPackages = with pkgs; [

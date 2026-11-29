@@ -50,9 +50,9 @@
           };
         };
 
-	fonts.packages = [
-	  pkgs.corefonts
-	];
+        fonts.packages = [
+          pkgs.corefonts
+        ];
 
         systemd.services.coolwsd.environment.DICPATH = "${dictionaries}";
 

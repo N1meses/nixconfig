@@ -153,9 +153,9 @@ in
             workspaces.back_and_forth = true;
 
             overview = {
-	      zoom = 0.3;
-	      workspace_wallpaper = false;
-	    };
+              zoom = 0.3;
+              workspace_wallpaper = false;
+            };
 
             environment = {
               _JAVA_AWT_WM_NONREPARENTING = "1";
@@ -210,12 +210,12 @@ in
             };
 
             colors = {
-	      border = {
-		focused = c.colors.active;
-		unfocused = c.colors.inactive;
+              border = {
+                focused = c.colors.active;
+                unfocused = c.colors.inactive;
               };
-	      overview.workspace_background = "#00000000";
-	    }; 
+              overview.workspace_background = "#00000000";
+            };
           }
           // lib.optionalAttrs (c.monitors != null && c.monitors != { }) {
             output = lib.mapAttrs (

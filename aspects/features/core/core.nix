@@ -109,7 +109,7 @@ in
           modules.chronyd
           modules.cron
           modules."nix-daemon"
-	  inputs.community-modules.nixosModules.nix-ld
+          inputs.community-modules.nixosModules.nix-ld
         ];
 
         programs.limine.enable = true;

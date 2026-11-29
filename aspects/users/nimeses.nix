@@ -35,7 +35,7 @@
         nh
         steam
         inputs.deploy-rs.packages.${pkgs.stdenv.hostPlatform.system}.default
-	leaf-markdown-viewer
+        leaf-markdown-viewer
       ];
     };
   };

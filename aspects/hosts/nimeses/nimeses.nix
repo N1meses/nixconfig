@@ -43,7 +43,7 @@ in
       environment.systemPackages = [ pkgs.bash ];
 
       finit.tmpfiles.rules = lib.mkAfter [
-	"d /tmp 1777 root root -"
+        "d /tmp 1777 root root -"
       ];
     };
 
