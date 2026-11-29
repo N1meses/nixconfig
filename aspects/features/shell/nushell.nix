@@ -76,7 +76,7 @@ in
             skim
             gstat
             formats
-            desktop_notifications
+            # desktop_notifications # 0.116.0 in nixpkgs, nushell is 0.117.0; re-enable when upstream bumps
           ];
 
           settings = {
