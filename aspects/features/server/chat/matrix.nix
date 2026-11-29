@@ -42,7 +42,7 @@
           };
         };
 
-        services.restic.backups.system.paths = [ "/var/lib/tuwunel" ];
+        services.restic.backups.system.paths = [ "/var/lib/private/tuwunel" ];
 
         sops.secrets."matrix-oidc-secret" = {
           owner = "tuwunel";

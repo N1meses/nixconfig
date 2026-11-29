@@ -27,7 +27,6 @@
             disable_startup_analytics = true;
             avatars = "initials";
             listen.metrics = [ "[::1]:9300" ];
-            # loopback relay, no auth; an AUTHENTIK_EMAIL__* in authentik-env would override this
             email = {
               host = "127.0.0.1";
               port = 25;
@@ -47,7 +46,7 @@
         };
 
         services.restic.backups.system.paths = [
-          "/var/lib/authentik"
+          "/var/lib/private/authentik"
           "/var/backup/postgresql"
         ];
 
