@@ -21,12 +21,10 @@
       server.base.core
       server.base.sshd
       desktop.apps.nh
-      server.base.monitoring
+      server.monitoring.exporters
       server.identity.vaultwarden
-      server.files.croc
       server.network.blocky
       server.network.router
-      server.ai.searxng
       users.athena
     ];
 

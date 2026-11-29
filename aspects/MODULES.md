@@ -5,7 +5,7 @@
 
 # Module Library
 
-135 aspects.
+136 aspects.
 
 An aspect declares any subset of the layer slots `nixos`, `finix`, `home`, plus an
 optional `includes` list. A host names it once; the builder routes it to whichever
@@ -113,11 +113,10 @@ to pull in the names it includes.
 | `profile.rescue` | nixos | Recovery toolkit: filesystem support and repair utilities for a broken boot. | - |
 | `profile.virtualisation` | nixos+finix | Virtualisation host support: libvirtd + virt-manager on nixos; incus plus per-user session libvirt (qemu:///session, no daemon) on finix. | - |
 | `server.ai.llamaSwap` | nixos | llama.cpp on CUDA behind llama-swap, models pinned in _models.nix, reachable over tailscale. | - |
-| `server.ai.searxng` | nixos | SearXNG meta-search on the tailnet, with the JSON API that LLM search tools use. | `core.sops` |
+| `server.ai.searxng` | nixos | SearXNG meta-search on the tailnet, with the JSON API that LLM search tools use. | - |
 | `server.backup.restic` | nixos | Nightly restic backups with retention pruning. | `core.sops` |
 | `server.base.core` | nixos | Server baseline: fail2ban, trimmed documentation and headless defaults. | - |
 | `server.base.lanAccess` | nixos | Direct LAN HTTPS to nginx vhosts via a wildcard ACME cert (DNS-01, Cloudflare); pair with split-horizon DNS. | `server.base.nginx` `core.sops` |
-| `server.base.monitoring` | nixos | netdata metrics, streaming to the parent collector over tailscale. | `core.sops` |
 | `server.base.nginx` | nixos | nginx reverse proxy with ACME-backed TLS. | - |
 | `server.base.sshd` | nixos+finix | OpenSSH server, key-only and restricted to declared users. | - |
 | `server.chat.matrix` | nixos | Matrix homeserver. | `server.base.nginx` `server.backup.restic` `core.sops` |
@@ -140,6 +139,8 @@ to pull in the names it includes.
 | `server.media.bookorbit` | nixos | BookOrbit library and reader (ebooks, comics, audiobooks) with Kobo/KOReader sync. | `server.base.nginx` `server.backup.restic` `core.sops` |
 | `server.media.jellyfin` | nixos | Jellyfin media server, proxied and backed up. | `server.base.nginx` `server.backup.restic` |
 | `server.media.nixarr` | nixos | The *arr media automation stack. | `server.backup.restic` `core.sops` |
+| `server.monitoring.core` | nixos | VictoriaMetrics + Grafana (tailscale-only) with provisioned dashboards, vmalert + Alertmanager mailing through the relay. | `core.sops` `server.mail.alerts` |
+| `server.monitoring.exporters` | nixos | Prometheus exporters (node, systemd, opt-in smartctl, kea when DHCP runs), reachable over tailscale. | - |
 | `server.network.blocky` | nixos | blocky DNS: blocklists, split-horizon for lanAccess vhosts, device names, Prometheus metrics. | - |
 | `server.network.cloudflared` | nixos | Cloudflare tunnel exposing declared nginx vhosts publicly. | `server.base.nginx` `core.sops` |
 | `server.network.router` | nixos | Home router: networkd WAN/LAN, nftables firewall with forward filtering, NAT, kea DHCP. | - |

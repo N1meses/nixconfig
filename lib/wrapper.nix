@@ -61,7 +61,7 @@ in
   packages = wrappers;
 
   checks.wrappers = pkgs.runCommand "check-wrappers" { } ''
-    export HOME=/var/empty
+    export HOME=$(mktemp -d)
     ${lib.concatMapStringsSep "\n" (
       name:
       let

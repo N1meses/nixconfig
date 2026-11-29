@@ -65,7 +65,8 @@
       server.base.core
       server.base.sshd
       desktop.apps.nh
-      server.base.monitoring
+      server.monitoring.core
+      server.monitoring.exporters
       server.git.forgejo
       server.git.binaryCache
       server.git.forgejoRunner
@@ -99,6 +100,14 @@
 
         features.server = {
           allowedUsers = [ "atlas" ];
+          monitoring = {
+            exporters.smartctl.enable = true;
+            alerts.exemptHosts = [ "prometheus" ];
+            pingTargets = [
+              "192.168.100.1"
+              "1.1.1.1"
+            ];
+          };
           lanAccess = {
             # the LAN cert only covers <domain> and its first level
             hosts = lib.filter (
@@ -125,6 +134,11 @@
               "knot-member-sync"
             ];
           };
+        };
+
+        services.prometheus.exporters = {
+          node.port = 9500;
+          blackbox.port = 9501;
         };
 
         networking.nameservers = [

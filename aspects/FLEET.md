@@ -14,14 +14,14 @@ may inherit another host the same way. Both are selectable by name.
 
 | Host | Classes | Users | Aspects | Description |
 |------|---------|-------|--------:|-------------|
-| `athena` | nixos | `athena` | 31 | Tailnet server: DNS, password vault, monitoring and file drop. |
-| `atlas` | nixos | `atlas` | 44 | Public-facing server: forgejo, binary cache, media, identity and matrix. |
+| `athena` | nixos | `athena` | 29 | Tailnet server: DNS, password vault, monitoring and file drop. |
+| `atlas` | nixos | `atlas` | 45 | Public-facing server: forgejo, binary cache, media, identity and matrix. |
 | `bellerophon` | finix | `icarus` | 47 | finix laptop with busybox/iwd/mdevd/seatd, part of the finix test matrix. |
 | `hermes` | nixos | `hermes` | 34 | impermanent host and installer for quick access |
 | `icarus` | finix | `icarus` | 46 | finix laptop on niri part of the test matrix for finix |
 | `nimeses` | finix | `nimeses` | 48 | finix laptop on umbriel also my daily driver |
 | `phaethon` | finix | `phaethon` | 27 | finix server with ZFS storage and docker, part of the finix test matrix |
-| `prometheus` | nixos | `prometheus` | 54 | NixOS desktop workstation and gaming |
+| `prometheus` | nixos | `prometheus` | 56 | NixOS desktop workstation and gaming |
 
 ## Users
 

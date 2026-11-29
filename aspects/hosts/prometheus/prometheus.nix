@@ -67,7 +67,9 @@ in
       profile.performance
       profile.virtualisation
       server.ai.llamaSwap
+      server.ai.searxng
       server.base.sshd
+      server.monitoring.exporters
       users.prometheus
     ];
 
