@@ -123,6 +123,7 @@
           knot = {
             admins = [ "did:plc:jybfllaz5fcmnatgpnto4yle" ]; # akadmin
             memberPds = "http://127.0.0.1:${toString config.services.tranquil-pds.settings.server.port}";
+            lanAddress = "192.168.68.50";
           };
           spindle.allowList = [ "did:plc:xeur7no5c2uo6t6nx4rx6pm5" ]; # nimeses
           mail = {

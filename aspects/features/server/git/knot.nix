@@ -83,7 +83,10 @@
         };
       in
       {
-        imports = [ inputs.tangled.nixosModules.knot-rs ];
+        imports = [
+          inputs.tangled.nixosModules.knot-rs
+          ./_egressGuard.nix
+        ];
 
         options.features.server.knot = {
           admins = lib.mkOption {
@@ -98,6 +101,17 @@
             description = ''
               PDS whose active accounts are kept as knot members. Accounts that are deactivated,
               taken down or deleted there lose membership; members added by hand stay untouched.
+            '';
+          };
+
+          lanAddress = lib.mkOption {
+            type = lib.types.nullOr lib.types.str;
+            default = null;
+            example = "192.168.68.50";
+            description = ''
+              This host's LAN address, which split-horizon DNS returns for its own vhosts.
+              When set, knot's private-address guard is replaced by an egress firewall for the
+              knot user that allows only this address on port 443, so knot can read the local PDS.
             '';
           };
         };
@@ -130,6 +144,16 @@
 
         config.networking.firewall.interfaces."tailscale0".allowedTCPPorts = [ 2223 ];
 
+        config.services.tangled.knot-rs.settings.http.block_private_addresses = lib.mkIf (
+          cfg.knot.lanAddress != null
+        ) false;
+        config.features.server.egressGuard.${knot.user}.allowTcp = lib.mkIf (cfg.knot.lanAddress != null) [
+          {
+            address = cfg.knot.lanAddress;
+            port = 443;
+          }
+        ];
+
         config.services.restic.backups.system.paths = [ "/var/lib/knot" ];
 
         config.sops.secrets."knot-env" = { };
@@ -143,8 +167,7 @@
           wants = [ "network-online.target" ];
           serviceConfig = {
             Type = "oneshot";
-            User = knot.user;
-            Group = knot.group;
+            DynamicUser = true;
             # the admin CLI needs KNOT_ADMIN_SECRET
             EnvironmentFile = knot.environmentFile;
             StateDirectory = "knot-member-sync";
