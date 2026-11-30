@@ -15,9 +15,14 @@ let
     hash = "sha256-5Y3cXcU11MkB+U2pZIvD49Wue2946Y4YW86LKJlhzqM=";
   };
 
-  blockyDashboard = pkgs.runCommand "blocky.json" { } ''
-    substitute ${pkgs.blocky.src}/docs/blocky-grafana.json $out \
-      --replace-fail '${"$"}{VAR_BLOCKY_URL}' ${lib.escapeShellArg cfg.blockyUrl}
+  # blocky >= 0.37 ships a Grafana v2 dashboard; blocky_url is a ConstantVariable, not a placeholder.
+  blockyDashboard = pkgs.runCommand "blocky.json" { nativeBuildInputs = [ pkgs.jq ]; } ''
+    jq --arg url ${lib.escapeShellArg cfg.blockyUrl} '
+      (.spec.variables[] | select(.spec.name == "blocky_url") | .spec)
+        |= (.query = $url | .current = { text: $url, value: $url })
+    ' ${pkgs.blocky.src}/docs/blocky-grafana.json > $out
+    jq -e --arg url ${lib.escapeShellArg cfg.blockyUrl} \
+      'any(.spec.variables[]; .spec.name == "blocky_url" and .spec.query == $url)' $out > /dev/null
   '';
 
   dashboards = pkgs.linkFarm "grafana-dashboards" {

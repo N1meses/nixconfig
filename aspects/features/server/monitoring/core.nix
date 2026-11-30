@@ -110,8 +110,10 @@ let
 
       with subtest("dashboards are provisioned with the blocky URL filled in"):
           server.wait_until_succeeds(f"{api}/api/dashboards/uid/rYdddlPWk", timeout=30)
-          blocky = json.loads(server.succeed(f"{api}/api/dashboards/uid/blocky-dns"))
-          variables = {v["name"]: v for v in blocky["dashboard"]["templating"]["list"]}
+          blocky = json.loads(server.succeed(
+              f"{api}/apis/dashboard.grafana.app/v2/namespaces/default/dashboards/blocky-dns"
+          ))
+          variables = {v["spec"]["name"]: v["spec"] for v in blocky["spec"]["variables"]}
           url = variables["blocky_url"]["query"]
           assert url == "http://athena:4000", url
 
