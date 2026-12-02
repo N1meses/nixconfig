@@ -19,7 +19,7 @@ in
         ssh.matchBlocks.wake-prometheus = {
           hostname = "100.75.163.80";
           user = "athena";
-          RemoteCommand = "wol bc:fc:e7:08:6c:29";
+          RemoteCommand = "wol -h 192.168.71.255 bc:fc:e7:08:6c:29";
           RequestTTY = "no";
         };
         packages = [

@@ -34,6 +34,7 @@
             JWT_SECRET=${config.sops.placeholder."bookorbit-jwt-secret"}
             SETUP_BOOTSTRAP_TOKEN=${config.sops.placeholder."bookorbit-setup-token"}
             BOOK_REQUEST_ENCRYPTION_KEY=${config.sops.placeholder."bookorbit-request-key"}
+            OIDC_ALLOW_LOCAL_ISSUERS=true
           '';
           restartUnits = [ "bookorbit.service" ];
         };
