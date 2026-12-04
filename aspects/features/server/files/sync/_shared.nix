@@ -32,5 +32,6 @@
     "Path Projects/nix/nixpkgs"
     "Path Projects/nix/home-manager"
     "Path Projects/c/nix"
+    "Path nixconfig/.git"
   ];
 }

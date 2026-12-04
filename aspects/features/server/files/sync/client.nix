@@ -21,14 +21,13 @@ in
 
         logDir = "${config.xdg.state.directory}/unison";
 
-        # The unison ignores as find(1) prune tests, so repo discovery skips what is never synced.
         findPrune = lib.concatMapStringsSep " -o " (
           i:
           if lib.hasPrefix "Name " i then
             "-name ${lib.escapeShellArg (lib.removePrefix "Name " i)}"
           else
             ''-path "$root"/${lib.escapeShellArg (lib.removePrefix "Path " i)}''
-        ) shared.ignore;
+        ) (lib.filter (i: baseNameOf i != ".git") shared.ignore);
 
         wrapper = pkgs.writeShellApplication {
           name = "unison-sync";
