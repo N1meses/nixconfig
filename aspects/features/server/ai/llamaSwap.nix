@@ -10,7 +10,27 @@ _: {
       }:
       let
         models = import ./_models.nix;
-        llama-server = lib.getExe' pkgs.pkgsCuda.llama-cpp "llama-server";
+
+        # Ahead of nixpkgs: v1.1.1 adds Qwen4-35B-A3B and MiniCPM5 MoE. Values from nixpkgs#597429.
+        # Falls back to the pinned package once it reaches 1.1.1.
+        llama-cpp =
+          let
+            pinned = pkgs.pkgsCuda.llama-cpp;
+          in
+          if lib.versionAtLeast pinned.version "1.1.1" then
+            pinned
+          else
+            pinned.overrideAttrs (finalAttrs: _: {
+              version = "1.1.1";
+              src = pkgs.fetchFromGitHub {
+                owner = "ggml-org";
+                repo = "llama.cpp";
+                tag = "v${finalAttrs.version}";
+                hash = "sha256-TbaztJwADE4M3BsdAQ/tz44UuzHWDRU6uWZWInzjgLw=";
+              };
+              npmDepsHash = "sha256-ogXf1Ay3TnCLbkMcXVHdZhxL3PzJdlMT+RyXpcy/Qrw=";
+            });
+        llama-server = lib.getExe' llama-cpp "llama-server";
 
         fetchModel =
           m:
@@ -31,6 +51,8 @@ _: {
               "--cache-ram 16384"
               "--no-webui"
             ]
+            # A separate draft model comes from the same repo and rev as the main one.
+            ++ lib.optional (m ? draft) "-md ${fetchModel (m // m.draft)}"
             ++ (m.extraArgs or [ ])
           );
           ttl = 600;
