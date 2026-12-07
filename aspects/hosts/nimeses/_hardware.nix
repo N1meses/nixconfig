@@ -30,7 +30,10 @@
     ];
   };
 
-  hardware.firmware = [ pkgs.linux-firmware ];
+  hardware.firmware = [
+    pkgs.linux-firmware
+    pkgs.wireless-regdb
+  ];
   hardware.cpu.amd.updateMicrocode = lib.mkDefault true;
 
   environment.variables = {

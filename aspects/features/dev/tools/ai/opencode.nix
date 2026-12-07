@@ -54,7 +54,7 @@ in
         '';
 
         config = (pkgs.formats.json { }).generate "opencode.json" {
-          model = "llama-swap/ornith-35b";
+          model = "llama-swap/qwen4-35b";
 
           providers.llama-swap = {
             name = "llama-swap (prometheus)";
@@ -103,7 +103,7 @@ in
           };
 
           agents.research = {
-            model = "llama-swap/ornith-35b";
+            model = "llama-swap/qwen4-35b";
             mode = "primary";
             description = "Web research with sources, German by default. Read-only: no shell, no edits.";
             system = ''
