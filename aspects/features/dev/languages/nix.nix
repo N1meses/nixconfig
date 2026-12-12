@@ -1,22 +1,43 @@
-_: {
+{ inputs, ... }:
+{
   aspects.dev.languages.nix = {
-    description = "Nix toolchain, nixd language server and nixfmt formatting.";
-    home = { pkgs, ... }: {
-      packages = with pkgs; [
-        nixd
-        nixfmt
-      ];
-      rum.programs.helix.languages = {
-        language-server.nixd.command = "${pkgs.nixd}/bin/nixd";
-        language = [
-          {
-            name = "nix";
-            auto-format = true;
-            language-servers = [ "nixd" ];
-            formatter.command = "${pkgs.nixfmt}/bin/nixfmt";
-          }
+    description = "Nix toolchain, nib language server and nixfmt formatting.";
+    home =
+      {
+        pkgs,
+        lib,
+        osConfig,
+        ...
+      }:
+      let
+        nib = pkgs.callPackage "${inputs.nib}/nix/package.nix" { };
+        onFinix = osConfig != null && osConfig ? finit;
+      in
+      {
+        packages = [
+          nib
+          pkgs.nixfmt
         ];
+        xdg.config.files."nib/nib.toml" = lib.mkIf onFinix {
+          text = ''
+            [eval]
+            configuration = "finixConfigurations.${osConfig.networking.hostName}"
+          '';
+        };
+        rum.programs.helix.languages = {
+          language-server.nib = {
+            command = "${nib}/bin/nib";
+            args = [ "lsp" ];
+          };
+          language = [
+            {
+              name = "nix";
+              auto-format = true;
+              language-servers = [ "nib" ];
+              formatter.command = "${pkgs.nixfmt}/bin/nixfmt";
+            }
+          ];
+        };
       };
-    };
   };
 }

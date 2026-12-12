@@ -29,8 +29,8 @@ let
 
   workspaceBinds = lib.listToAttrs (
     lib.concatMap (n: [
-      (lib.nameValuePair "Mod+${toString n}" "workspace-switch ${toString n}")
-      (lib.nameValuePair "Mod+Shift+${toString n}" "window-move-to-workspace ${toString n}")
+      (lib.nameValuePair "Mod+${toString n}" "workspace-switch --index ${toString n}")
+      (lib.nameValuePair "Mod+Shift+${toString n}" "window-move-to-workspace --index ${toString n}")
     ]) (lib.range 1 9)
   );
 

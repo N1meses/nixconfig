@@ -25,6 +25,7 @@
       dev.tools.ai.opencode
       dev.tools.ai.pi
       shell.zsh
+      dev.languages.nix
     ];
     home = { pkgs, ... }: {
       packages = with pkgs; [
@@ -36,6 +37,7 @@
         steam
         inputs.deploy-rs.packages.${pkgs.stdenv.hostPlatform.system}.default
         leaf-markdown-viewer
+	libreoffice
       ];
     };
   };

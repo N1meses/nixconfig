@@ -20,7 +20,7 @@ let
 
         pkgs.nixfmt-tree
         pkgs.nixdoc
-        pkgs.nixd
+        (pkgs.callPackage "${inputs.nib}/nix/package.nix" { })
 
         pkgs.sops
         pkgs.age

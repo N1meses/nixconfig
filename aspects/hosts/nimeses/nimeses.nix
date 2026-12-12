@@ -42,6 +42,10 @@ in
 
       environment.systemPackages = [ pkgs.bash ];
 
+      fonts.packages = [
+        pkgs.corefonts
+      ];
+
       finit.tmpfiles.rules = lib.mkAfter [
         "d /tmp 1777 root root -"
       ];

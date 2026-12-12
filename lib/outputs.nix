@@ -69,7 +69,7 @@ let
     name: host: mkStandaloneHost built.${primaryClass host}.${name}
   ) config.hosts;
 
-  diskoConfigurations = mapAttrs (_: host: host.disko) (
+  diskoConfigurations = mapAttrs (_: host: { inherit (host) disko; }) (
     filterAttrs (_: host: host.disko != null) config.hosts
   );
 in

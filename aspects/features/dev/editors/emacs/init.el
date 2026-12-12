@@ -234,7 +234,7 @@ floating window rule."
 ;; LSP: eglot (built in).  Python and Rust need no entry: eglot's default list
 ;; picks pyright-langserver and rust-analyzer from exec-path (devshell/user).
 (with-eval-after-load 'eglot
-  (add-to-list 'eglot-server-programs '(nix-ts-mode . ("nixd"))))
+  (add-to-list 'eglot-server-programs '(nix-ts-mode . ("nib" "lsp"))))
 ;; Colours come from tree-sitter + the helix rules only.  Semantic tokens
 ;; would paint over them (declarations and constructor calls turn function-yellow).
 (setq eglot-ignored-server-capabilities '(:semanticTokensProvider))

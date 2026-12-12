@@ -221,6 +221,23 @@
         "hash": "sha256-B7lyzBkpLzfwLNxS7X0TiP3/dD6wiAmi/LHB1t2i1nE="
       }
     },
+    "nib": {
+      "type": "github",
+      "host": "github.com",
+      "owner": "manic-systems",
+      "repo": "nib",
+      "url": "https://github.com/manic-systems/nib",
+      "rev": "c03c6f4ca1e68c273b6992353b646f97ecccd39e",
+      "ref": "HEAD",
+      "hash": "sha256-W8FxnpKK6Fq5wNxKAfv0UH5hJHaVIFveH8iZRk1ZjA0=",
+      "lastModified": 1797363942,
+      "flake": false,
+      "fetch": {
+        "kind": "tarball",
+        "url": "https://github.com/manic-systems/nib/archive/c03c6f4ca1e68c273b6992353b646f97ecccd39e.tar.gz",
+        "hash": "sha256-W8FxnpKK6Fq5wNxKAfv0UH5hJHaVIFveH8iZRk1ZjA0="
+      }
+    },
     "niri-nix": {
       "type": "git",
       "url": "https://codeberg.org/BANanaD3V/niri-nix",
@@ -353,13 +370,13 @@
     "umbriel": {
       "type": "git",
       "url": "https://github.com/noctalia-dev/umbriel",
-      "rev": "2b933e2a0261058b45bd7f18da73ed180122065c",
+      "rev": "cb1073bddc9d0f3043e954751c61514d3534ce17",
       "ref": "HEAD",
       "submodules": true,
       "fetch": {
         "kind": "git",
         "url": "https://github.com/noctalia-dev/umbriel",
-        "rev": "2b933e2a0261058b45bd7f18da73ed180122065c",
+        "rev": "cb1073bddc9d0f3043e954751c61514d3534ce17",
         "ref": "HEAD",
         "submodules": true
       }

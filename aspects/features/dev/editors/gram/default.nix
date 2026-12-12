@@ -17,10 +17,11 @@
           vscode-css-languageserver = "vscode-css-language-server";
           vscode-html-languageserver = "vscode-html-language-server";
           vscode-json-languageserver = "json-language-server";
+          nib = "nil";
         };
 
         serverLanguages = {
-          nixd = [ "Nix" ];
+          nil = [ "Nix" ];
           pyright = [ "Python" ];
           rust-analyzer = [ "Rust" ];
           marksman = [ "Markdown" ];

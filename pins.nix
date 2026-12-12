@@ -36,4 +36,9 @@
     url = "https://github.com/bunny-systems/pnix";
     flake = false;
   };
+
+  pins.nib = {
+    url = "https://github.com/manic-systems/nib";
+    flake = false;
+  };
 }
