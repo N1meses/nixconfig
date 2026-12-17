@@ -72,7 +72,7 @@ to pull in the names it includes.
 | `dev.languages.json` | home | JSON toolchain and language-server wiring. | - |
 | `dev.languages.lua` | home | Lua toolchain and lua-language-server wiring. | - |
 | `dev.languages.markdown` | home | Markdown toolchain and marksman wiring. | - |
-| `dev.languages.nix` | home | Nix toolchain, nixd language server and nixfmt formatting. | - |
+| `dev.languages.nix` | home | Nix toolchain, nib language server and nixfmt formatting. | - |
 | `dev.languages.puml` | home | PlantUML tooling. | - |
 | `dev.languages.python` | home | Python toolchain and pyright wiring. | - |
 | `dev.languages.rust` | home | Rust toolchain and rust-analyzer wiring. | - |
